@@ -1,0 +1,44 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+*.log
+*.flattened-pom.xml
+
+### NetBeans ###
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+### Mac files ###
+*.DS_Store
+
+### Node / Frontend ###
+node_modules/
+.pnpm-store/
+.vite/
+.vscode/
+*.local
+.env.local
+.env.*.local
+frontend/dist/
+frontend/components.d.ts
+frontend/auto-imports.d.ts
+
+### Claude Code 用户私有配置 ###
+.claude/settings.local.json

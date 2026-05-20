@@ -1,0 +1,26 @@
+{
+  "skill_name": "art-design-frontend",
+  "evals": [
+    {
+      "id": 0,
+      "name": "crud-product-page",
+      "prompt": "我们需要在后台加一个商品管理页面，路径放在 src/views/product/list/ 下面。要求：列表能按商品名搜索、能按上架/下架状态筛选，支持新增和编辑商品（商品名 + 价格 + 状态），右侧操作列有编辑和删除两个按钮。后端接口约定如下：GET /api/product/list 返回分页商品列表，POST /api/product 新增，PUT /api/product 编辑，DELETE /api/product/{id} 删除。麻烦按项目的规范帮我把这些文件都建好，包括对应的 api 函数和 TypeScript 类型。",
+      "expected_output": "在 frontend/src/views/product/list/ 下创建 index.vue 和 modules/product-search.vue、modules/product-dialog.vue，在 frontend/src/api/product.ts 创建 5 个 fetchXxx 函数，在 frontend/src/types/api/api.d.ts 的 Api 命名空间下添加 Product 子命名空间。所有代码符合 Art Design Pro 项目规范。",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "reusable-stat-card",
+      "prompt": "帮我在 components/core/cards/ 下封装一个统计卡片组件 art-stat-card，用于仪表盘展示数据指标。要支持：标题、数值、单位（可选）、与上期对比的百分比（正数绿色向上箭头，负数红色向下箭头）、左侧一个图标位（传入 icon 名走 ArtSvgIcon）。要适配深浅色主题，圆角和阴影要跟项目里其它卡片保持一致。",
+      "expected_output": "在 frontend/src/components/core/cards/art-stat-card/index.vue 创建组件，使用 defineOptions、withDefaults、CSS 变量（var(--art-primary) 等），含 props/emits 接口、scoped scss 样式，符合 Art* 组件规范。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "review-messy-component",
+      "prompt": "帮我审查一下这个 Vue 文件，按我们项目的规范挑出问题并给出修改建议，关键问题要标出来：\n\n```vue\n<template>\n  <div class=\"OrderList\" style=\"height: 100vh;\">\n    <el-button type=\"primary\" @click=\"refresh\" style=\"background: #5D87FF;\">刷新</el-button>\n    <el-table :data=\"orderData\" v-loading=\"isLoading\">\n      <el-table-column prop=\"orderNo\" label=\"订单号\" />\n      <el-table-column prop=\"amount\" label=\"金额\" />\n      <el-table-column label=\"操作\">\n        <template #default=\"{ row }\">\n          <el-button @click=\"handleEdit(row)\">编辑</el-button>\n        </template>\n      </el-table-column>\n    </el-table>\n  </div>\n</template>\n\n<script lang=\"ts\">\nimport { defineComponent, ref, onMounted } from 'vue'\nimport { ElButton, ElTable, ElTableColumn } from 'element-plus'\nimport axios from 'axios'\n\ninterface OrderItem {\n  id: number\n  orderNo: string\n  amount: number\n}\n\nexport default defineComponent({\n  setup() {\n    const orderData = ref<OrderItem[]>([])\n    const isLoading = ref(false)\n\n    const fetchData = async () => {\n      isLoading.value = true\n      const res = await axios.get('/api/order/list')\n      orderData.value = res.data.data.records\n      isLoading.value = false\n    }\n\n    const refresh = () => fetchData()\n    const handleEdit = (row: OrderItem) => console.log('edit', row)\n\n    onMounted(fetchData)\n\n    return { orderData, isLoading, refresh, handleEdit }\n  }\n})\n</script>\n\n<style lang=\"scss\">\n.OrderList {\n  background: #ffffff;\n  padding: 20px;\n}\n.OrderList .el-button {\n  margin-right: 10px;\n}\n</style>\n```",
+      "expected_output": "按 A/B/C 级分类挑出问题：Options API 写法、冗余 import（vue/element-plus）、直接用 axios（应该用 @/utils/http）、应该用 useTable + ArtTable、interface 应该放到 Api 命名空间下、文件命名规范（OrderList.vue 应为 index.vue + kebab-case class）、硬编码颜色 #5D87FF（应 var(--art-primary)）、内联 style、style 没 scoped、用 slot 写操作列（应该用 columnsFactory + h() + ArtButtonTable）等。给出明确的改法建议。",
+      "files": []
+    }
+  ]
+}

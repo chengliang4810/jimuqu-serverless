@@ -1,0 +1,82 @@
+[
+  {
+    "query": "亮哥让我加个商品管理页面，需要按商品名搜索、按上架/下架状态筛选，还要支持新增和编辑商品弹窗。后端给的接口是 GET /api/product/list、POST /api/product、PUT、DELETE /api/product/{id}。麻烦帮我在 frontend/src/views/product/list/ 下把页面、子组件、api、类型都写好",
+    "should_trigger": true
+  },
+  {
+    "query": "我们后台的 useTable 是不是删除最后一页最后一条数据会卡住？我现在用 refreshData() 刷新但页面变空了，能不能给我看下应该怎么改成正确的刷新方式",
+    "should_trigger": true
+  },
+  {
+    "query": "想在 components/core/widget/ 下封装一个 ArtStatBadge 小标签组件，显示数值 + 趋势百分比（正绿负红），要适配深浅色主题，支持点击触发事件。帮我写完",
+    "should_trigger": true
+  },
+  {
+    "query": "frontend 项目里有个公告页面我刚加的，操作列的「编辑」和「删除」按钮要按权限码 edit / delete 控制显示，应该用什么指令？我看 user 模块没用这个",
+    "should_trigger": true
+  },
+  {
+    "query": "我现在要把默认主题色从蓝色 #5D87FF 改成绿色 #60C041，同时在色板里再加两个色 #FF6B35 和 #7B61FF。但是改了 setting.ts 之后老用户没生效，怎么处理？",
+    "should_trigger": true
+  },
+  {
+    "query": "做仪表盘首页用项目里那套 ArtStatsCard、ArtLineChartCard 是怎么用的？我看 widgets/cards 那个示例有点乱，能给我抄一份带 4 张卡片 + 2 个折线图卡的完整代码吗？最好用 ElRow + ElCol",
+    "should_trigger": true
+  },
+  {
+    "query": "ArtSearchBar 里 daterange 这个 type 的返回值是不是数组？我要传给后端的是 startDate 和 endDate 两个字段，怎么在 @search 之后转一下再调接口",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我审查一下这个 vue 文件，看有没有不符合我们 art-design-pro 项目规范的地方：[贴一段 200 行的 Vue3 代码，含 defineComponent / import 'vue' / 直接 axios / 没用 useTable 之类的问题]",
+    "should_trigger": true
+  },
+  {
+    "query": "想做个文章发布页，要标题 + 分类下拉 + 标签 + 封面图（要能裁剪到 800x450）+ 富文本正文编辑器，提交到 POST /api/article。项目里有现成的 ArtCutterImg 和 ArtWangEditor 对吧？",
+    "should_trigger": true
+  },
+  {
+    "query": "frontend/src/router/modules/ 下新增一个路由模块怎么写？需要 meta.title 走 i18n、meta.icon 用 ri 那一套图标、还要给按钮权限挂 authList。给我个完整模板",
+    "should_trigger": true
+  },
+  {
+    "query": "在我电脑上跑一下 frontend 项目的 dev server，怎么启动？package.json 我看了下用 pnpm dev，但端口好像被占用了",
+    "should_trigger": false
+  },
+  {
+    "query": "我后端 Spring Boot 项目的 pom.xml 里 mybatis-plus 版本升到 3.5.x 后启动报错 Could not find class for type with discriminator value，怎么处理？",
+    "should_trigger": false
+  },
+  {
+    "query": "Vue 3 的 setup() 函数和 <script setup> 语法糖到底有什么区别？给我讲讲背后的编译原理",
+    "should_trigger": false
+  },
+  {
+    "query": "我有个全新的 Vue 3 项目，想搭一个后台管理系统，用什么 UI 库比较好？Element Plus、Ant Design Vue、Naive UI 各有什么取舍",
+    "should_trigger": false
+  },
+  {
+    "query": "Element Plus 的 ElTable 怎么实现行拖拽排序？官方文档我没看到对应示例",
+    "should_trigger": false
+  },
+  {
+    "query": "我们小程序项目（uni-app + Vue 3）里能不能用 art-design-pro 那些组件？想复用一下 ArtTable",
+    "should_trigger": false
+  },
+  {
+    "query": "Pinia 持久化插件 pinia-plugin-persistedstate 有时候 hydrate 失败，控制台报 SyntaxError JSON Parse，怎么排查？",
+    "should_trigger": false
+  },
+  {
+    "query": "ECharts 在 Vue 3 里怎么响应式监听 option 变化更新图表？我现在每次都要手动 chart.setOption()",
+    "should_trigger": false
+  },
+  {
+    "query": "vue-router 4 的 hash 模式和 history 模式部署到 Nginx 上分别要怎么配？我的部署在二级目录 /admin/ 下",
+    "should_trigger": false
+  },
+  {
+    "query": "我想做个 H5 移动端页面，UI 库选 vant 还是 nut-ui？要做表单验证 + 复杂列表 + 下拉刷新",
+    "should_trigger": false
+  }
+]
